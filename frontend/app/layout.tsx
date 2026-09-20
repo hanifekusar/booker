@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { CartProvider } from "@/context/cartContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import Navbar from '@/context/navbar';
 import "./globals.css";
 
@@ -29,13 +31,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <CartProvider>
-          <div className="min-h-screen bg-gray-50">
-            <Navbar/>
-            {/* The Navbar needs to be inside so it can show the cart count */} 
-            <main className="flex-grow flex items-center justify-center bg-gray-50">{children}</main>
-          </div>
-        </CartProvider>
+        <AuthProvider>
+          <WishlistProvider>
+            <CartProvider>
+              <div className="min-h-screen bg-gray-50">
+                <Navbar/>
+                <main className="flex-grow flex items-center justify-center bg-gray-50">{children}</main>
+              </div>
+            </CartProvider>
+          </WishlistProvider>
+        </AuthProvider>
       </body>
     </html>
   );
